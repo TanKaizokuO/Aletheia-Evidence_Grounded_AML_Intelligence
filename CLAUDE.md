@@ -1,4 +1,5 @@
 # Aletheia (formerly Graph2Text AML) — standing brief
+Access to the A4000 boxes: the SSH targets are kept out of the repo, in `CLAUDE.local.md` (untracked).
 **Read this first, every session.** It is the durable context for this repository. If
 something here is wrong or stale, fix it here rather than working around it.
 
