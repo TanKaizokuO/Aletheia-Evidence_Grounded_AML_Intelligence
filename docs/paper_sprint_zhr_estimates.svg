@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 228" role="img" aria-labelledby="title desc" color="#767676">
+  <style>@media (prefers-color-scheme: dark) { :root { color: #f0f3f6; } }</style>
+  <title id="title">Demo-sprint ZHR forecasts — estimates only</title>
+  <desc id="desc">For seeds 1337 and 2024 on the same ordered 100-case slice: A1 Method A 0.82 to 0.92; B7 Method A 0.86 to 0.94; B7 with the negation sweep 0.84 to 0.92. These are not measurements or confidence intervals.</desc>
+  <g fill="currentColor" font-family="sans-serif" font-size="15">
+    <text x="12" y="26" font-size="20" font-weight="bold">Demo-sprint ZHR forecasts — estimates only</text>
+    <text x="12" y="51">Pending seeds 1337 and 2024 · ordered 100-case slice · not confidence intervals</text>
+    <text x="12" y="89">A1 · Method A</text>
+    <text x="12" y="127">B7 · Method A</text>
+    <text x="12" y="165">B7 · with negation sweep</text>
+    <text x="615" y="89">0.82–0.92</text>
+    <text x="615" y="127">0.86–0.94</text>
+    <text x="615" y="165">0.84–0.92</text>
+    <g text-anchor="middle" font-size="14">
+      <text x="270" y="212">0.75</text><text x="334" y="212">0.80</text>
+      <text x="398" y="212">0.85</text><text x="462" y="212">0.90</text>
+      <text x="526" y="212">0.95</text><text x="590" y="212">1.00</text>
+    </g>
+  </g>
+  <g fill="none" stroke="currentColor">
+    <path opacity="0.23" d="M270 68v121m64-121v121m64-121v121m64-121v121m64-121v121m64-121v121"/>
+    <path d="M270 189H590"/>
+    <g stroke-width="3">
+      <path id="a1-method-a" d="M359.6 84H487.6M359.6 77v14M487.6 77v14"/>
+      <path id="b7-method-a" d="M410.8 122H513.2M410.8 115v14M513.2 115v14"/>
+      <path id="b7-negation-sweep" d="M385.2 160H487.6M385.2 153v14M487.6 153v14"/>
+    </g>
+  </g>
+</svg>
