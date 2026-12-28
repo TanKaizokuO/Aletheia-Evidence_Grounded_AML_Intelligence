@@ -106,7 +106,6 @@ git clone https://github.com/TanKaizokuO/Aletheia-Evidence-Grounded-AML-Intellig
 cd Aletheia-Evidence-Grounded-AML-Intelligence
 
 make install        # CPU-only: no torch, no CUDA. Everything below except training.
-make install-stats  # + scipy/statsmodels. Still no torch. Required by `make smoke`.
 make install-gpu    # adds the graph + llm + human extras and the PyG wheels (CUDA 12.1)
 ```
 
