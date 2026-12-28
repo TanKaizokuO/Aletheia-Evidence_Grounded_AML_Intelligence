@@ -345,8 +345,8 @@ delivered and deferred.
 ## Citation
 
 ```bibtex
-@software{samaddar2026graph2text,
-  author  = {Samaddar, Shreyansh},
+@software{bhattacharjee2026graph2text,
+  author  = {Bhattacharjee, Tanishq},
   title   = {Aletheia: graph-conditioned generation of Suspicious
              Activity Report narratives},
   year    = {2026},
@@ -392,6 +392,12 @@ Place downloads under `data/raw/<substrate>/`, which is gitignored.
 in this repository.** Real SARs are confidential by statute — that is precisely why the
 corpus had to be constructed. The full git history and the release tree were scanned in
 Phase 14: no secrets, no credentials, no identifiers. `make secret-scan` re-runs it.
+
+---
+
+## Credits
+
+Created by **Tanishq Bhattacharjee** ([@TanKaizokuO](https://github.com/TanKaizokuO)), the primary contributor, with help from teammates Kush and Shyans.
 
 ---
 
