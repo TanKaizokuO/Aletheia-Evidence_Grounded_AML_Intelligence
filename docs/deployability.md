@@ -1,5 +1,10 @@
 # Deployability
 
+> **Update, 2026-12-28.** This document was written for `v0.1.0`, before any generator was
+> trained. Five generator arms have since been trained and scored, and Gate 8 came out
+> indistinguishable: see [`RESULTS.md`](../RESULTS.md) §4.9 to §4.12. Where the text below says that
+> no generator is trained or that Gate 8 is open, it describes `v0.1.0`.
+
 **What this document is.** A factual, per-system assessment of whether each row of the
 Phase 11 matrix can run inside a financial institution's own network, what hardware it
 needs, what it costs at a realistic alert volume, and what data — if any — leaves the

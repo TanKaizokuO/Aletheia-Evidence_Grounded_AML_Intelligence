@@ -53,8 +53,8 @@ docker run --rm --gpus all \
 Requires the NVIDIA Container Toolkit on the host.
 
 **Hardware.** The encoder (phase 7) needs under 4 GB and is comfortable anywhere. **QLoRA
-finetuning of Llama-3.1-8B (phase 9) needs 24 GB VRAM minimum** and is comfortable at
-48 GB. **No generator arm has ever been trained** — read D-068 and `RESULTS.md` §2 before
+finetuning of Llama-3.1-8B (phase 9) ran on a 16 GB card** at batch 1 x accumulation 32
+(D-105) and is comfortable at 48 GB. Read `RESULTS.md` §2.1 for the time per arm before
 scheduling compute against this image.
 
 ---

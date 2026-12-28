@@ -18,8 +18,8 @@ license: Apache-2.0
 repository-code: "https://github.com/TanKaizokuO/Aletheia-Evidence-Grounded-AML-Intelligence"
 url: "https://github.com/TanKaizokuO/Aletheia-Evidence-Grounded-AML-Intelligence"
 authors:
-  - family-names: Samaddar
-    given-names: Shreyansh
+  - family-names: Bhattacharjee
+    given-names: Tanishq
 keywords:
   - anti-money-laundering
   - graph neural networks
