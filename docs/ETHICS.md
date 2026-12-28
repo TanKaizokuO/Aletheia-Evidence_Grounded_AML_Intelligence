@@ -2,6 +2,11 @@
 
 **Graph2Text AML** · written Phase 14, 2026-08-06 · covers release `v0.1.0`
 
+> **Update, 2026-12-28.** This document was written for `v0.1.0`, before any generator was
+> trained. Five generator arms have since been trained and scored, and Gate 8 came out
+> indistinguishable: see [`RESULTS.md`](../RESULTS.md) §4.9 to §4.12. Where the text below says that
+> no generator is trained or that Gate 8 is open, it describes `v0.1.0`.
+
 This document states what the system is for, what it must not be used for, how it is known
 to fail, what we could and could not assess, where the data came from, and what the
 compute cost.

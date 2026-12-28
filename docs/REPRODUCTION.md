@@ -4,6 +4,11 @@
 
 Written Phase 14, 2026-08-06, for release `v0.1.0`.
 
+> **Update, 2026-12-28.** This document was written for `v0.1.0`, before any generator was
+> trained. Five generator arms have since been trained and scored, and Gate 8 came out
+> indistinguishable: see [`RESULTS.md`](../RESULTS.md) §4.9 to §4.12. Where the text below says that
+> no generator is trained or that Gate 8 is open, it describes `v0.1.0`.
+
 ---
 
 ## 0. Read this first
