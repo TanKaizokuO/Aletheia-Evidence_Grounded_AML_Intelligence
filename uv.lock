@@ -720,6 +720,7 @@ stats = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "g2t-aml", extra = ["chat", "stats"] },
     { name = "hypothesis" },
     { name = "ipykernel" },
     { name = "mypy" },
@@ -791,6 +792,7 @@ provides-extras = ["graph", "llm", "stats", "eval", "api", "app", "serve", "chat
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "g2t-aml", extras = ["stats", "chat"] },
     { name = "hypothesis", specifier = "==6.112.2" },
     { name = "ipykernel", specifier = "==6.29.5" },
     { name = "mypy", specifier = "==1.11.2" },
