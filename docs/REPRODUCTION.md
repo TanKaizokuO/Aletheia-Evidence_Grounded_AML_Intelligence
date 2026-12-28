@@ -4,6 +4,11 @@
 
 Written Phase 14, 2026-08-06, for release `v0.1.0`.
 
+> **Update, 2026-12-28.** This document was written for `v0.1.0`, before any generator was
+> trained. Five generator arms have since been trained and scored, and Gate 8 came out
+> indistinguishable: see [`RESULTS.md`](../RESULTS.md) §4.9 to §4.12. Where the text below says that
+> no generator is trained or that Gate 8 is open, it describes `v0.1.0`.
+
 ---
 
 ## 0. Read this first
@@ -49,14 +54,13 @@ exactly which numbers exist.
 git clone <repo-url> graph2text-aml && cd graph2text-aml
 
 make install        # CPU-only: no torch, no CUDA. Tiers A and B.
-make install-stats  # + scipy/statsmodels/krippendorff. Still no torch. Needed for `make smoke`.
 make install-gpu    # adds eval + graph + llm + human extras and the PyG wheels. Tiers C, D.
 ```
 
-**`make smoke` needs `--extra stats`.** The statistics in `eval/` and `experiments/` use
-scipy, and it is deliberately *not* in the base install. It is also deliberately not taken
-from the `eval` extra, which carries `bert-score` and therefore torch — the point of the
-light environment is that it has none. CI and the CPU image both install `stats`.
+**`make install` includes the `stats` and `chat` extras** through the `dev` group, because
+the tests behind `make test` and `make smoke` need them. The statistics are deliberately not
+taken from the `eval` extra, which carries `bert-score` and therefore torch — the point of
+the light environment is that it has none (D-125).
 
 **The three PyG companion wheels are deliberately not in `uv.lock`.** Their PyPI sdists
 import torch at build time, so they cannot be resolved into a lockfile at all, and building
@@ -201,7 +205,6 @@ is a failure, not variance.
 To also run the full gate (lint + typecheck + 1,000+ tests + an end-to-end smoke run):
 
 ```bash
-make install-stats  # scipy/statsmodels; `make smoke` needs them
 make smoke          # ~5-8 min
 ```
 

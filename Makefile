@@ -27,7 +27,7 @@ install:  ## Install the light (CPU-only) environment + dev tools
 	$(RUN) pre-commit install || true
 
 .PHONY: install-stats
-install-stats:  ## Add the pure-CPU statistics stack (scipy/statsmodels; no torch)
+install-stats:  ## Re-sync the statistics stack (already in `make install`; no torch)
 	$(UV) sync --group dev --extra stats
 
 .PHONY: install-eval

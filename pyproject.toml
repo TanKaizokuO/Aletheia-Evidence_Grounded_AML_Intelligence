@@ -5,7 +5,7 @@ description = "Aletheia: graph-conditioned generation of Suspicious Activity Rep
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
 license = { text = "Apache-2.0" }
-authors = [{ name = "Aletheia authors" }]
+authors = [{ name = "Tanishq Bhattacharjee" }]
 keywords = ["anti-money-laundering", "graph-neural-networks", "explainability", "nlg"]
 classifiers = [
   "Programming Language :: Python :: 3.11",
@@ -122,6 +122,10 @@ human = [
 [dependency-groups]
 # Installed by default by `uv sync`; kept out of optional-extras so CI stays light.
 dev = [
+  # What the test suite imports, so `make install && make test` works on a clean clone.
+  # `stats` gates the measurement statistics; `chat` serves tests/unit/test_chat_api.py.
+  # Neither pulls torch.
+  "g2t-aml[stats,chat]",
   "pytest==8.3.3",
   "pytest-cov==5.0.0",
   "ruff==0.6.9",

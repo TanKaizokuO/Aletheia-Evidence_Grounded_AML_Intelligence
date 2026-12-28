@@ -3728,3 +3728,16 @@ transaction table consume the same case edges, and all narratives, verification 
 and evidence exports still come from the Python pipeline. The opening case is the real
 built-in synthetic upload, not hardcoded display data. Streamlit annotation and study
 interfaces are unchanged.
+
+## D-125
+
+**The `dev` group pulls in the `stats` and `chat` extras.** `make test` is documented to
+work after `make install`, but it did not: `tests/unit/test_chat_api.py` imports fastapi at
+module scope, which aborted collection, and behind that 15 tests needed scipy. CI passed
+`--extra stats` and hid the second failure; the release verification caught the first.
+Skipping the chat tests would leave the interface ungated, and adding `--extra` flags to
+the Makefile, both workflows, the CPU image and the verification script would give five
+places to drift. One self-reference in `[dependency-groups]` covers all of them. Neither
+extra pulls torch, so the light environment stays torch-free. This supersedes the advice
+to run `make install-stats` before `make smoke`; the target and the existing
+`--extra stats` flags are now redundant and harmless.

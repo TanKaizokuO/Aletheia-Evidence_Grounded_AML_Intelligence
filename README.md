@@ -25,29 +25,33 @@ Report:
 
 **Architecture:** GAT graph encoder → fusion/projection layer → QLoRA-finetuned
 Llama-3.1-8B → structured narrative. **The fusion layer — how graph structure enters the
-language model's embedding space — is the technical contribution.**
+language model's embedding space — is the component under test.** So far it has not beaten
+its own shuffled-graph control (see [Generator arms](#generator-arms--the-graph-did-not-help)).
 
 ---
 
 ## ⚠ Read this before reading the results
 
-**17 systems are declared in the experiment matrix. Zero have been trained.**
+**17 systems are declared in the experiment matrix. 8 have been run and scored, and 5 of
+those are trained generators (S1, A1, A2, B7, S2). The main result is negative.**
 
-The pipeline is complete, tested and reproducible end to end. The corpus exists. The graph
-encoder is trained. **But no generator arm has run, and Gate 8 — does the fusion layer beat
-its own shuffled control? — is open.** The blockers are a 4 GB GPU against a model needing
-≥24 GB, absent API credentials, and an unrecruited annotator. None is a software problem.
+With the case facts in the prompt, adding the transaction graph did not make the narratives
+more faithful. Gate 8 — does the fusion layer beat its own shuffled control? — came out
+**indistinguishable** at both full-regime seeds that ran (42 and 2024). No trained system
+beat the plain template on faithfulness.
 
-Every non-run is named with its blocker in **[`RESULTS.md`](RESULTS.md) §2**. Nothing in
-this repository is estimated, projected or extrapolated. If you are evaluating this as a
-deployable component, read **[`docs/ETHICS.md`](docs/ETHICS.md) §3.1** and stop there.
+The other nine systems have no result: they failed the check before training, ran out of
+memory, need API access or were never queued. No person has rated any output, and all of this is on synthetic data.
+
+The matrix as it stood when it was stopped is in **[`RESULTS.md`](RESULTS.md) §4.10**. This
+is a research prototype, not a deployable component: read
+**[`docs/ETHICS.md`](docs/ETHICS.md)** before using it for anything else.
 
 ---
 
 ## Results
 
-**The headline table is the one that exists.** These are measurements on real data by the
-code in this repository, not projections.
+Every number below was measured by the code in this repository.
 
 ### Bronze corpus faithfulness — 15,707 narratives, 296,196 claims
 
@@ -70,10 +74,34 @@ broken extractor produces.
 
 **The real finding is H9 at 0.9179: 92% of template narratives omit a fact that weakens
 the suspicion they describe.** So the template floor is *not* uniformly 1.0, and that is a
-concrete dimension on which a trained system can beat it. Found by the harness, not by
-inspection.
+concrete dimension on which a trained system could beat it. None has: every system scored on
+the test split omits such a fact at the same rate (0.903).
 
-### Graph encoder — the only trained component
+### Generator arms — the graph did not help
+
+Full test split, 3,192 cases. Trained arms saw Bronze only, for one epoch. Mean over seeds,
+with the standard deviation in brackets.
+
+| System | Seeds | Zero-Hallucination Rate | Fact Coverage |
+|---|---:|---:|---:|
+| B1 — template, correct by construction | 1 | 1.0000 | 0.8525 |
+| **B7 — facts only, no graph** | 2 | 0.9853 (0.0124) | 0.7731 |
+| **S1 — graph + facts (full system)** | 3 | 0.9803 (0.0064) | 0.7704 |
+| A1 — S1 with a shuffled graph | 2 | 0.9759 (0.0062) | 0.7776 |
+| A2 — S1 with an MLP encoder | 1 | 0.9734 | 0.7758 |
+| B6 — untuned Llama-3.1-8B, facts only | 1 | 0.6501 | 0.4948 |
+| **S2 — graph only, no facts** | 3 | **0.0000** | 0.3458 |
+
+Fine-tuning is what bought faithfulness (B6 against B7), not the graph (B7 against S1).
+Without the facts, every S2 narrative contradicted the record.
+
+**The trained arms' rates are upper bounds.** The checker produces no claim from a negated
+statement, and trained arms make some negated errors
+([`RESULTS.md`](RESULTS.md) §4.12.1). In a later retraining on 15% of the training
+data, S1, A1 and B7 scored lower, 0.85 to 0.90 over three seeds, and the graph again gave no
+significant benefit (§4.11.1).
+
+### Graph encoder
 
 | Arm | Test AUC-PR |
 |---|---|
@@ -92,7 +120,7 @@ out-score the primary and neither significantly; D-064 records why GATv2 stays p
 Two ablations are **null and are reported as such** (invariant 7): positional encodings buy
 +0.002, and focal loss is 0.006 *worse* than weighted BCE. Edge features are worth +0.114.
 
-**Everything, including the nulls and the 25 named non-runs: [`RESULTS.md`](RESULTS.md).**
+**Everything, including the nulls and the named non-runs: [`RESULTS.md`](RESULTS.md).**
 
 ---
 
@@ -106,7 +134,6 @@ git clone https://github.com/TanKaizokuO/Aletheia-Evidence-Grounded-AML-Intellig
 cd Aletheia-Evidence-Grounded-AML-Intelligence
 
 make install        # CPU-only: no torch, no CUDA. Everything below except training.
-make install-stats  # + scipy/statsmodels. Still no torch. Required by `make smoke`.
 make install-gpu    # adds the graph + llm + human extras and the PyG wheels (CUDA 12.1)
 ```
 
@@ -243,7 +270,8 @@ The short version:
 | **A — quickstart** | nothing | **< 1 min** | the Bronze evaluation gate on a committed fixture |
 | **B — full CPU** | AMLworld raw data | **~30 min** | ingestion, splits, facts, the whole corpus, its evaluation |
 | **C — GPU** | Tier B + a CUDA card | **~6.5 h** | the nine-arm encoder sweep and its gate |
-| **D — blocked** | ≥24 GB VRAM, credentials, an annotator, Elliptic2 access | — | nothing yet |
+| **Generator arms** | Tier C + a 16 GB CUDA card | ~20 h training and ~13 h decoding per arm and seed | the generator table above; not yet in the guide |
+| **D — blocked** | API credentials, an annotator, Elliptic2 access | — | nothing yet |
 
 ```bash
 make data      # ingest AMLworld HI-Small   ~14 s    -> reproduces every published figure exactly
@@ -282,7 +310,7 @@ src/g2t_aml/
   facts/          THE MEASUREMENT INSTRUMENT (invariant 1). Runs both ways: extract_facts()
                   builds a checkable record, check_claim() verifies a narrative against it.
   corpus/         Bronze / Silver / Gold construction + the ten-point harness gating all three
-  models/         encoder (trained) / fusion (built, untrained) / generator (built, never run)
+  models/         encoder / fusion / generator — all trained, see Results
   eval/           three-layer evaluation; Zero-Hallucination Rate is the headline (D-077)
   experiments/    the 17-system matrix, declared once and read by everything downstream
   human/          the Gold annotation kit and the Phase 12 decision-setting study
@@ -308,7 +336,7 @@ delivered and deferred.
 
 | Document | What it holds |
 |---|---|
-| [`RESULTS.md`](RESULTS.md) | **Every number, including the nulls and the 25 named non-runs** |
+| [`RESULTS.md`](RESULTS.md) | **Every number, including the nulls and the named non-runs** |
 | [`docs/REPRODUCTION.md`](docs/REPRODUCTION.md) | Raw data to every published number; the tolerance policy |
 | [`docs/ETHICS.md`](docs/ETHICS.md) | Intended use, misuse limits, measured failure rates, fairness, emissions |
 | [`docs/RELATED_WORK.md`](docs/RELATED_WORK.md) | Prior art, patents, and an honest account of where the novelty is — and is not |
@@ -324,8 +352,8 @@ delivered and deferred.
 ## Citation
 
 ```bibtex
-@software{samaddar2026graph2text,
-  author  = {Samaddar, Shreyansh},
+@software{bhattacharjee2026graph2text,
+  author  = {Bhattacharjee, Tanishq},
   title   = {Aletheia: graph-conditioned generation of Suspicious
              Activity Report narratives},
   year    = {2026},
@@ -371,6 +399,12 @@ Place downloads under `data/raw/<substrate>/`, which is gitignored.
 in this repository.** Real SARs are confidential by statute — that is precisely why the
 corpus had to be constructed. The full git history and the release tree were scanned in
 Phase 14: no secrets, no credentials, no identifiers. `make secret-scan` re-runs it.
+
+---
+
+## Credits
+
+Created by **Tanishq Bhattacharjee** ([@TanKaizokuO](https://github.com/TanKaizokuO)), the primary contributor, with help from teammates Kush and Shyans.
 
 ---
 
