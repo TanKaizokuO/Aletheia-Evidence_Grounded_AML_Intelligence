@@ -15,7 +15,8 @@
 Everything here imports torch. Phases 1-6 and 10 are CPU-only by design and must never
 reach into this package -- ``tests/integration/test_repo_contract.py`` enforces it.
 
-**No generator arm has been trained.** The fusion layer and the training harness are
-built and tested on CPU against a stub backbone; Gate 8 is open. See D-068 and
-``PHASE_LOG.md`` Phase 8+9 before reading any number attached to these modules.
+**Five generator arms have been trained and scored** (S1, A1, A2, B7, S2). Gate 8, whether
+the fusion layer beats its own shuffled control, came out indistinguishable. The tests
+still run on CPU against a stub backbone. See ``RESULTS.md`` sections 4.9 to 4.12 before
+reading any number attached to these modules.
 """
