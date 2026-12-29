@@ -11,9 +11,10 @@
 #              -v "$PWD/artifacts:/workspace/artifacts" g2t-aml:gpu make train-encoder
 #
 # HARDWARE. The encoder (phase 7) is comfortable on any modern card and needs under 4 GB.
-# QLoRA finetuning of Llama-3.1-8B (phase 9) needs **24 GB VRAM minimum** and is
-# comfortable at 48 GB. No generator arm has ever been trained -- see D-068 and
-# RESULTS.md section 2 before scheduling compute against this image.
+# QLoRA finetuning of Llama-3.1-8B (phase 9) runs as configured on 24 GB and is comfortable
+# at 48 GB. A 16 GB card works at batch 1 with accumulation 32 (D-105), at about 19 h per arm
+# for one full epoch. Five generator arms have been trained: read RESULTS.md sections 4.9 to
+# 4.12 before scheduling compute against this image.
 #
 # PINNING. Base image by digest, uv by version, Python dependencies by uv.lock --frozen,
 # and the three PyG companion wheels by exact version from the torch-2.4.0+cu121 index.
