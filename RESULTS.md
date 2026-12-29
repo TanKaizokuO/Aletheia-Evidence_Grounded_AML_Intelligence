@@ -177,7 +177,7 @@ All three reproduce Phase 4's independently-computed diversity report to six dec
 places. Self-BLEU without its reference count is not a number (D-043): on this corpus it
 reads 0.16 at one reference and 0.82 at fifty.
 
-### 4.5 Phase 7 encoder — the only trained component in the project
+### 4.5 Phase 7 encoder — the only component trained for `v0.1.0`
 
 | Arm | Test AUC-PR | Note |
 |---|---:|---|
