@@ -32,8 +32,8 @@ its own shuffled-graph control (see [Generator arms](#generator-arms--the-graph-
 
 ## ⚠ Read this before reading the results
 
-**17 systems are declared in the experiment matrix. 8 have been run and scored, and 5 of
-those are trained generators (S1, A1, A2, B7, S2). The main result is negative.**
+**17 systems are declared in the experiment matrix. 8 have been run and scored (14 of the 25
+planned system-and-seed runs), and 5 of those are trained generators (S1, A1, A2, B7, S2). The main result is negative.**
 
 With the case facts in the prompt, adding the transaction graph did not make the narratives
 more faithful. Gate 8 — does the fusion layer beat its own shuffled control? — came out
