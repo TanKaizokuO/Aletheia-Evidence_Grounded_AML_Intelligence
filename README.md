@@ -397,7 +397,14 @@ Phase 14: no secrets, no credentials, no identifiers. `make secret-scan` re-runs
 
 ## Credits
 
-Created by **Tanishq Bhattacharjee** ([@TanKaizokuO](https://github.com/TanKaizokuO)), the primary contributor, with help from teammates Kush and Shyans.
+Aletheia is created and maintained by **Tanishq Bhattacharjee**
+([@TanKaizokuO](https://github.com/TanKaizokuO)), who came up with the original idea and has carried
+the project forward here: the chat and investigation app, the external-model experiments, the negation
+sweep, the results for training seeds 1337 and 2024, the results review and the paper draft.
+
+The earlier code was published by Shreyansh Samaddar at
+[graph2text-aml](https://github.com/MobsLInep/graph2text-aml) and is used here with permission, under
+its Apache-2.0 license. Kush also helped as a teammate.
 
 ---
 
