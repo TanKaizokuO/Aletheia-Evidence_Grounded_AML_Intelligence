@@ -4,13 +4,11 @@
 (invariant 7). This file is both a reproducibility artifact and a hedge: if a reviewer
 asks "did you try X", the answer is a link into this document.
 
-**Status as of 2026-10-28: the first generator arms have trained, on a 16 GB RTX A4000.
-The Gate 8 pilot (seed 42) answers "indistinguishable".** S1, A1 and B7 are trained at seed
-42; S1, A1, B1 and B2 are scored on the 3,192-case test split (section 4.9). The rest of the
-GPU matrix is queued and running (`PROGRESS.md`). The API arms, Silver, Gold and Elliptic2
-are unchanged. Nothing here is estimated, projected, extrapolated or filled in. Every
-result from a trained arm carries its regime: Bronze-only, one epoch, batch 1 x
-accumulation 32 (D-104, D-105).
+**Status: the matrix was stopped on 2026-11-17 (§4.10). 8 of the 17 declared systems have a
+result on the 3,192-case test split: B1, B2, B6, B7, S1, S2, A1 and A2. That is 14 of the 25
+planned system-and-seed runs.** The API arms, Silver, Gold and Elliptic2 are unchanged. Nothing
+here is estimated, projected, extrapolated or filled in. Every result from a trained arm carries
+its regime: Bronze-only, one epoch, batch 1 x accumulation 32 (D-104, D-105).
 
 - Last updated: 2026-11-17 (matrix stopped by the user; §4.10)
 - Schema: `case_facts` 1.0.0 (frozen), `training_record` 1.0.0 (frozen)
@@ -36,27 +34,30 @@ the LaTeX tables or in the figures.
 ## 2. The experiment matrix, and what has run
 
 17 systems, 25 runs (the seed asymmetry in §3 makes the run count exceed the system
-count). **Runs completed: 4** (B1, B2, S1 seed 42, A1 seed 42); B7 seed 42 is trained and
-awaiting its decode. Status as of 2026-10-28.
+count). A run is one system at one seed. **8 systems have a result, from 14 runs** (§4.10):
+one each for B1, B2, B6 and A2; three each for S1 (seeds 42, 1337, 2024) and S2 (42, 1337,
+2024); two each for A1 (42, 2024) and B7 (42, 1337). The other 9 systems have none. The
+reduced-data retraining (§4.11) and the substitute-teacher rows (§4.12) are separate regimes
+and are not counted here.
 
 | # | System | Role | Resource | Seeds | Status | Blocker |
 |---|---|---|---|---:|---|---|
-| B1 | Bronze template | Faithfulness ceiling | CPU | 1 | **DONE** (§4.9) | — |
-| B2 | GATv2 classifier + template | Plan's baseline (a) | CPU | 1 | **DONE** (§4.9) | — |
+| B1 | Bronze template | Faithfulness ceiling | CPU | 1 | **DONE** (§4.10) | — |
+| B2 | GATv2 classifier + template | Plan's baseline (a) | CPU | 1 | **DONE** (§4.10) | — |
 | B3 | Frontier zero-shot | Plan's baseline (b) | API | 1 | **NOT RUN** | no API credentials |
 | B4 | Frontier few-shot (k=5) | Stronger (b) | API | 1 | **NOT RUN** | no API credentials |
 | B5 | Frontier + agentic verify loop | Closest existing competitor | API | 1 | **NOT RUN** | no API credentials |
-| B6 | Llama-3.1-8B zero-shot | Untuned floor | GPU | 1 | queued | first decode pass (D-117) |
-| B7 | Llama-3.1-8B QLoRA, serialised | **The threatening baseline** | GPU | 3 | seed 42 trained; 1337, 2024 queued | GPU time |
-| B8 | G-Retriever-style (F1) | Standard graph-LLM recipe | GPU | 1 | queued | GPU time |
-| S1 | GAT + F2 + text | Full system | GPU | 3 | **seed 42 DONE** (§4.9); 1337, 2024 queued | GPU time |
-| S2 | GAT + F2, graph only | **Headline** | GPU | 3 | seed 42 training (first attempt refused by its overfit check, D-118) | GPU time |
-| A1 | S1, deranged graph tokens | **Sanity control** | GPU | 3 | **seed 42 DONE** (§4.9); 1337, 2024 queued | GPU time |
-| A2 | S1 with MLP encoder | Is topology needed? | GPU | 1 | queued | GPU time |
-| A3_F3 | S1 with linear projector | Fusion ablation | GPU | 1 | queued | GPU time |
-| A3_F4 | S1 with perceiver projector | Fusion ablation | GPU | 1 | queued | GPU time |
-| A4 | S1, encoder unfrozen | Joint-training ablation | GPU | 1 | queued | GPU time |
-| A5 | S1 decoded **with the guard on** (D-116) | Guard contribution | GPU (inference) | 1 | queued | S1 at all three seeds |
+| B6 | Llama-3.1-8B zero-shot | Untuned floor | GPU | 1 | **DONE** (§4.10) | — |
+| B7 | Llama-3.1-8B QLoRA, serialised | **The threatening baseline** | GPU | 3 | **2 of 3 seeds** (42, 1337; §4.10) | seed 2024 failed its overfit check (D-119) |
+| B8 | G-Retriever-style (F1) | Standard graph-LLM recipe | GPU | 1 | **NOT RUN** | failed its overfit check (D-119) |
+| S1 | GAT + F2 + text | Full system | GPU | 3 | **3 of 3 seeds** (§4.10) | — |
+| S2 | GAT + F2, graph only | **Headline** | GPU | 3 | **3 of 3 seeds** (§4.10) | — |
+| A1 | S1, deranged graph tokens | **Sanity control** | GPU | 3 | **2 of 3 seeds** (42, 2024; §4.10) | seed 1337 failed its overfit check (D-119) |
+| A2 | S1 with MLP encoder | Is topology needed? | GPU | 1 | **DONE** (§4.10) | — |
+| A3_F3 | S1 with linear projector | Fusion ablation | GPU | 1 | **NOT RUN** | failed its overfit check (D-119) |
+| A3_F4 | S1 with perceiver projector | Fusion ablation | GPU | 1 | **NOT RUN** | failed its overfit check (D-119) |
+| A4 | S1, encoder unfrozen | Joint-training ablation | GPU | 1 | **NOT RUN** | failed its overfit check (D-119) |
+| A5 | S1 decoded **with the guard on** (D-116) | Guard contribution | GPU (inference) | 1 | **NOT RUN** | guarded decode ran out of memory (D-119) |
 | A6 | S1 on Qwen3-8B | Generality | GPU | 1 | **NOT RUN** | pinned `transformers==4.45.2` cannot load Qwen3; substitute proposed, awaiting the user (D-115) |
 
 The A3 fusion ablation's **F1 point is B8**, which is S1 with the gate off and nothing
@@ -70,7 +71,7 @@ The machine-readable version of this table, regenerated on every aggregation run
 
 | Blocker | Blocks | What unblocks it |
 |---|---|---|
-| **GPU time** | the queued GPU rows | Resolved for hardware: an RTX A4000 (16 GB) runs every 8B arm at batch 1 x 32 (D-105). Cost on that card: ~4 h overfit check + ~20 h training + ~13 h greedy test decode per arm-seed. The queue (`PROGRESS.md`) runs them in the order D-114 sets. |
+| **Failed overfit checks and memory** | B8, A3_F3, A3_F4, A4, A5, A1 seed 1337, B7 seed 2024 | The D-119 fixes are tested on the stub and have not been run. They need GPU time: on an RTX A4000 (16 GB, batch 1 x 32, D-105), ~4 h overfit check + ~20 h training + ~13 h greedy test decode per arm-seed. |
 | **Teacher-API credentials** | B3, B4, B5; Silver; the Method A/B agreement κ | Spend authorisation. |
 | **Silver corpus** | Epochs 2–3 of every trained arm's curriculum | The credentials above. Currently **0** verified records. |
 | **Gold corpus** | Every Layer 1 overlap metric; the held-out human reference | An annotator. Currently **0** narratives. Recruitment is the critical path and no further engineering advances it. |
@@ -176,7 +177,7 @@ All three reproduce Phase 4's independently-computed diversity report to six dec
 places. Self-BLEU without its reference count is not a number (D-043): on this corpus it
 reads 0.16 at one reference and 0.82 at fifty.
 
-### 4.5 Phase 7 encoder — the only trained component in the project
+### 4.5 Phase 7 encoder — the only component trained for `v0.1.0`
 
 | Arm | Test AUC-PR | Note |
 |---|---:|---|

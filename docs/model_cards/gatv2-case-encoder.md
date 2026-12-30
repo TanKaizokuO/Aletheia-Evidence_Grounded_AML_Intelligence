@@ -1,5 +1,8 @@
 # Model card — GATv2 case encoder
 
+> **Status: not published.** The checkpoints described here cannot be downloaded from this
+> repository or its GitHub releases.
+
 **The primary graph encoder.** Scores a transaction subgraph for suspicion and emits the
 pooled token sequence the (untrained) fusion layer is designed to consume.
 

@@ -1,6 +1,9 @@
 # Model card — encoder comparison and ablation arms
 
-**Eight non-primary encoder checkpoint families**, released so that the comparison in the
+> **Status: not published.** The checkpoints described here cannot be downloaded from this
+> repository or its GitHub releases.
+
+**Eight non-primary encoder checkpoint families**, trained so that the comparison in the
 paper is auditable rather than merely reported. The primary arm has its own card:
 [`gatv2-case-encoder.md`](gatv2-case-encoder.md).
 
@@ -13,7 +16,7 @@ paper is auditable rather than merely reported. The primary arm has its own card
 
 ---
 
-## 1. Why these are released at all
+## 1. Why these have a card at all
 
 Two of these arms out-score the primary and the primary stays primary (D-064). One of them
 — the MLP control — is the number that bounds every claim the project makes about graph
@@ -117,7 +120,7 @@ eight arms: one synthetic substrate, one variant, a 17.7-day window, case labels
 
 Additionally:
 
-- **`mlp` is a control, not a proposal.** It is released so its number can be checked, not
+- **`mlp` is a control, not a proposal.** It is kept so its number can be checked, not
   as a recommended model.
 - **The ablation arms are not tuned for their configuration.** `gatv2_no_edge` uses the
   primary's hyperparameters with edge features removed. A model designed without edge

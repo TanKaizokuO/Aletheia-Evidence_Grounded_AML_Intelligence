@@ -6,11 +6,13 @@ abstract: >-
   from financial transaction subgraphs flagged as suspicious, shifting anti-money-
   laundering model output from opaque classification to investigator-usable explanation.
   The system couples a graph attention encoder to a QLoRA-finetuned large language model
-  through a learned fusion layer, and is trained on a three-tier corpus constructed for
-  this work because no corpus of (graph, SAR narrative) pairs exists publicly. This
-  release contains the complete pipeline, the frozen temporal splits, the fact layer, the
-  15,707-narrative Bronze corpus and the trained graph encoder. No generator arm has been
-  trained; RESULTS.md names every experiment that has not run, together with its blocker.
+  through a learned fusion layer. A three-tier corpus was designed for this work because
+  no corpus of (graph, SAR narrative) pairs exists publicly; only the deterministic Bronze
+  tier (15,707 narratives) has been built. The repository holds the pipeline, the frozen
+  temporal splits and the fact layer; the full corpus and the model weights are not
+  published in it. Generator arms have been trained and scored (8 of the 17 declared
+  systems have a result, 5 of them trained generators), and the graph gave no significant
+  benefit; RESULTS.md names every experiment that has not run, together with its blocker.
 type: software
 version: 0.1.0
 date-released: "2026-08-06"

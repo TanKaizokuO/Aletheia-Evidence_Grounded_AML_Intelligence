@@ -3,14 +3,14 @@
 > **Draft status (14 December 2026).** Working draft for *Expert Systems with Applications*.
 > Every measured number carries a bracketed pointer to the repository record it comes from
 > (`RESULTS.md`, `CLAUDE.md`, `PHASE_LOG.md`, `DECISIONS.md` or a metrics file under
-> `artifacts/`). **Section 4.2 contains working estimates for blocked experiments, not
-> experimental results or confidence intervals.** Section 4.3 records which exhibits belong in the final paper;
+> `artifacts/`). **This draft holds no estimated results**; forecasts for blocked experiments are kept in
+> [`paper_planning_estimates.md`](paper_planning_estimates.md). Section 4.2 records which exhibits belong in the final paper;
 > Section 5.1 separates proposed work from the existing protocol. Formal citation work is
 > deferred.
 
 ## Abstract
 
-Anti-money-laundering systems increasingly use transaction graphs to identify suspicious activity, but a detection score is not an investigator-ready explanation. Aletheia addresses the subsequent drafting task: generating a Suspicious Activity Report (SAR) narrative from a flagged transaction subgraph while making its evidential limitations explicit. Its primary contributions are a paired graph–narrative corpus and a bidirectional fact layer that supports corpus construction and faithfulness evaluation. Deterministic Bronze narratives are available; verified Silver rewrites and human-authored Gold narratives remain pending. The measurement framework distinguishes supported, contradicted and unverifiable assertions, reports a per-narrative Zero-Hallucination Rate, and separately measures omission of exculpatory context. A GATv2 encoder, projection layer and QLoRA-adapted Llama-3.1-8B serve as the system under test, not as a novel fusion architecture. In the full-data pilot and in a reduced-data regime run at three seeds, the graph-conditioned system was indistinguishable from a shuffled-graph control on the prespecified probe, with the control numerically ahead at every reduced-data seed, although small differences occurred in individual test metrics. [RESULTS.md §§4.9, 4.11.1] The template corpus also exhibits substantial exculpatory omission despite its construction from recorded facts. [RESULTS.md §4.2] Additional runs, human validation and real-substrate evaluation remain incomplete. Section 4 separates measured results from estimates and identifies unavailable results rather than treating them as zero.
+Anti-money-laundering systems increasingly use transaction graphs to identify suspicious activity, but a detection score is not an investigator-ready explanation. Aletheia addresses the subsequent drafting task: generating a Suspicious Activity Report (SAR) narrative from a flagged transaction subgraph while making its evidential limitations explicit. Its primary contributions are a paired graph–narrative corpus and a bidirectional fact layer that supports corpus construction and faithfulness evaluation. Deterministic Bronze narratives are available; verified Silver rewrites and human-authored Gold narratives remain pending. The measurement framework distinguishes supported, contradicted and unverifiable assertions, reports a per-narrative Zero-Hallucination Rate, and separately measures omission of exculpatory context. A GATv2 encoder, projection layer and QLoRA-adapted Llama-3.1-8B serve as the system under test, not as a novel fusion architecture. In the full-data pilot and in a reduced-data regime run at three seeds, the graph-conditioned system was indistinguishable from a shuffled-graph control on the prespecified probe, with the control numerically ahead at every reduced-data seed, although small differences occurred in individual test metrics. [RESULTS.md §§4.9, 4.11.1] The template corpus also exhibits substantial exculpatory omission despite its construction from recorded facts. [RESULTS.md §4.2] Additional runs, human validation and real-substrate evaluation remain incomplete. Section 4 reports measured results only and identifies unavailable results rather than treating them as zero.
 
 ## 1. Introduction
 
@@ -33,7 +33,7 @@ The contributions are as follows:
 3. **A safety-oriented evaluation framework:** per-narrative ZHR, a taxonomy of assertion errors and a separately reported measure of H9, the omission of material exculpatory facts. These complement rather than replace assessment of coverage and unverifiable content.
 4. **A controlled test of graph conditioning:** an established graph-to-soft-token architecture evaluated against shuffled-graph and other controls, retaining negative and incomplete results rather than treating the architecture as a contribution by assumption.
 
-The remainder of the paper is organised as follows. Section 2 reviews the relevant detection, graph-to-text, faithfulness and SAR-drafting literature. Section 3 presents the methodology. Section 4 separates measured results, planning estimates and selected exhibits. Section 5 discusses limitations and prioritises future work; Section 6 concludes.
+The remainder of the paper is organised as follows. Section 2 reviews the relevant detection, graph-to-text, faithfulness and SAR-drafting literature. Section 3 presents the methodology. Section 4 reports measured results and selected exhibits. Section 5 discusses limitations and prioritises future work; Section 6 concludes.
 
 ## 2. Literature Review
 
@@ -180,9 +180,8 @@ Reproduction depends on the frozen fact schema and versioned vocabulary, committ
 
 ## 4. Results
 
-> **Reading guide.** Section 4.1 contains recorded measurements. Section 4.2 contains
-> forecasts only; its charts are editorial planning aids, not results figures. Section 4.3
-> specifies the evidence to carry into the final paper.
+> **Reading guide.** Section 4.1 contains recorded measurements. Section 4.2 specifies the
+> evidence to carry into the final paper.
 
 ### 4.1 Measured so far
 
@@ -351,37 +350,7 @@ Their sorted-case audit found that cue-rule artifacts inflated contradictions fo
 wording unlike Bronze; raw pilot ZHR should not be used to rank them against the
 Bronze-trained generators. [RESULTS.md §4.12]
 
-### 4.2 Expected results (estimates)
-
-> **Forecasts only.** The ranges and hypotheses below are the estimates already supplied
-> in this draft. They are not measurements, confidence intervals, acceptance criteria
-> or predictions from a fitted model. Numbers mentioned as evidence are labelled as
-> observed. When a comparable scored run exists, add its observed value and provenance
-> to §4.1 and retire the matching forecast. Do not substitute results from a different
-> substrate, regime or scorer.
-
-The demo-sprint forecasts for seeds 1337 and 2024 have been retired: those rows are now
-measured in §4.1.
-
-**Forecasts for blocked experiments.**
-
-![Figure 1. Estimated ZHR only: full-regime A1/B7 reruns 0.97–0.99; Bronze plus Silver S1 0.93–0.99; Silver-trained S2 below 0.10; facts-conditioned Elliptic2 0.90–0.99.](paper_pending_zhr_estimates.svg)
-
-**Figure 1.** These scenarios change seed, training data or substrate; the shared ZHR
-scale does not make them head-to-head comparisons. Their blockers and rationale are below.
-
-| Quantity | Status / blocker | Forecast only | Basis and limit |
-|---|---|---|---|
-| Full-regime A1 seed 1337 and B7 seed 2024, if rerun | Failed overfit checks | ZHR: Fig. 1; A1 Gate 8 indistinguishable | Other full-regime seeds anchor the ZHR estimate; the sprint regime was indistinguishable at all three seeds (§4.1). B7 does not enter Gate 8. |
-| S2 (graph only) after Silver training | Silver not built | ZHR: Fig. 1 | Observed H1 of 1.000 at all Bronze-trained seeds. Whether Silver changes recoverability is untested. |
-| S1 trained on Bronze + Silver | Silver not built | ZHR: Fig. 1; H9 below observed Bronze test baseline 0.903 only if outputs include more exculpatory context | Greater surface variety could affect both claim extraction and genuine faithfulness. |
-| Elliptic2 facts-conditioned generator | Access not requested | ZHR: Fig. 1; coverage below AMLworld's | Fewer available facts change opportunities for H2/H3 and the required-fact denominator. Neither forecast is established across substrates. |
-| Silver discard rate with registered teachers | No credentials; spend not authorised | 0.40–0.80 | The substitute pilot's observed 0.94 discard mixes generation and verification effects; stronger teachers do not fix the verifier. |
-| Method A/B claim-verdict κ with registered judge | Not run | 0.20–0.50 | Observed substitute κ was 0.079; stronger judging need not fix segmentation. |
-| Human-study ordinal Krippendorff α | Ethics application not submitted | 0.50–0.70 | Planning assumption, not derived from project ratings. |
-| Human-study system ranking | No recruited participants | Template and trained arms close on accuracy; trained arms preferred on readability; neither fixes H9 | Observed H9 parity motivates the omission hypothesis. No observed readability or accuracy ratings support the forecast. |
-
-### 4.3 Exhibits to carry into the paper
+### 4.2 Exhibits to carry into the paper
 
 | Exhibit | Placement and reporting decision | Evidence status |
 |---|---|---|
@@ -393,8 +362,7 @@ scale does not make them head-to-head comparisons. Their blockers and rationale 
 | Guard and deployment trade-offs | Appendix: raw vs guarded quality, acceptance/abstention, end-to-end latency, throughput, peak reserved VRAM and cost per usable draft. Record hardware, batch size, token and call counts, and local/API cost assumptions. | B1/B2 measured end to end; sprint decode and guard verification are partial measurements, not an end-to-end A5 result. |
 
 Keep external results in the literature comparison, not in an Aletheia leaderboard.
-The forecast figure is a planning aid; replace it with measured exhibits before
-submission rather than styling estimates as results.
+Submit measured exhibits only; do not style estimates as results.
 
 ## 5. Discussion and Limitations
 
